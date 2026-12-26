@@ -50,7 +50,7 @@ export async function getPlayer(request, env) {
 
   try {
     const session = JSON.parse(new TextDecoder().decode(fromBase64Url(payload)));
-    if (!Number.isInteger(session.playerId) || session.expiresAt < Math.floor(Date.now() / 1000)) return null;
+    if (!Number.isInteger(session.playerId) || !Number.isInteger(session.expiresAt) || session.expiresAt < Math.floor(Date.now() / 1000)) return null;
     return await env.DB.prepare(
       "SELECT id, email, display_name FROM players WHERE id = ?"
     ).bind(session.playerId).first();
