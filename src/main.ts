@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { PrisonScene } from "./game/PrisonScene";
 import "./style.css";
 
-const root = document.querySelector<HTMLMainElement>("#game-root");
+const root = document.querySelector<HTMLElement>("#game-root");
 if (!root) throw new Error('Missing required element "#game-root".');
 
 root.innerHTML = `
