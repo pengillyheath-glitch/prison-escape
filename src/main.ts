@@ -116,7 +116,9 @@ function loadGoogleIdentity(): void {
     }
     window.google.accounts.id.initialize({
       client_id: googleClientId,
-      callback: acceptGoogleCredential
+      callback: acceptGoogleCredential,
+      auto_select: false,
+      cancel_on_tap_outside: true
     });
     window.google.accounts.id.renderButton(signInContainer, {
       theme: "filled_black",
