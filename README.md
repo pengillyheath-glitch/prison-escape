@@ -1,28 +1,30 @@
 # Prison Escape — Browser Game Prototype
 
-An original top-down pixel-art prison escape game prototype. This project is a spiritual successor in genre and design approach, with original characters, prisons, artwork, and writing.
+An original top-down pixel-art prison escape game prototype. This is a spiritual successor in genre and design approach, with original characters, prisons, artwork, and writing.
 
-## Current design decisions
+## Design decisions
 
 - Browser-first, desktop-first
 - Phaser 3 + TypeScript + Vite
 - Classic top-down camera
 - Grid-based movement with smooth step animation
 - Pixel-art rendering scaled to fit the browser
-- Multiple authored prisons plus user-created prisons (planned)
+- Multiple authored prisons plus player-created prisons (planned)
 - Integrated prison editor (planned)
 
-## Phase 1 prototype
+## Phase 1 status
 
-The current starter includes:
-- Phaser game bootstrapping
-- A small placeholder prison map
-- Player movement with WASD or arrow keys
-- Wall collision
-- Camera follow
-- Pixel-perfect canvas scaling
+- [x] Phaser game bootstrap
+- [x] Placeholder prison map
+- [x] WASD / arrow-key movement
+- [x] Wall collision
+- [x] Follow camera
+- [x] Pixel-art rendering and browser scaling
+- [x] Separate map data, tile definitions, and scene logic
+- [ ] Original character sprites and walk animations
+- [ ] Interactable doors and furniture
 
-The artwork is placeholder geometry. Replace it with original sprite sheets and tilesets as the art direction is finalized.
+The current player and environment use placeholder geometric artwork. Replace these with original spritesheets and tilesets as the art direction is finalized.
 
 ## Requirements
 
@@ -45,41 +47,27 @@ npm run build
 npm run preview
 ```
 
-## Planned architecture
+## Project structure
 
 ```text
 src/
-  game/
-    scenes/
-    entities/
-    systems/
-    world/
-  editor/
-    tools/
-    panels/
-    validation/
   data/
-    maps/
-    items/
-    characters/
-  ui/
+    prison-map.ts
+  game/
+    PrisonScene.ts
+  types.ts
   main.ts
+  style.css
 public/
-  assets/
-    characters/
-    environments/
-    furniture/
-    items/
-    audio/
+  assets/   # Original game art and audio will go here
 ```
 
-## Initial development milestones
+## Next milestones
 
-1. Establish movement, camera, tile grid, and collision.
-2. Replace placeholder geometry with original pixel-art tiles and player animations.
-3. Add interactable doors and furniture.
-4. Introduce a reusable map data format.
-5. Build the in-game map editor on top of that same map format.
+1. Create original pixel-art player sprites and idle/walk animation states.
+2. Add interactable doors and furniture.
+3. Move the player and world to a reusable map/collision model.
+4. Build the integrated editor on top of the same map format used by gameplay.
 
 ## Asset and IP policy
 
