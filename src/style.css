@@ -2,8 +2,12 @@
 html, body { margin: 0; min-height: 100%; background: #171b24; }
 body { display: grid; place-items: center; min-height: 100vh; color: #e9edf4; font-family: system-ui, sans-serif; }
 #game-root { width: min(100vw, 1100px); padding: 16px; }
-.game-heading { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin: 0 0 10px; }
+.game-heading { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin: 0 0 10px; flex-wrap: wrap; }
 .game-heading h1 { margin: 0; font-size: 18px; letter-spacing: .04em; }
-.game-heading p { margin: 0; color: #aab4c4; font-size: 12px; }
+.game-heading p { margin: 4px 0 0; color: #aab4c4; font-size: 12px; }
+.account-panel { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.account-status { color: #b8c6d8; font-size: 12px; }
+#google-signin[hidden], .signout-button[hidden] { display: none; }
+.signout-button { border: 1px solid #657287; border-radius: 5px; padding: 8px 12px; background: #273242; color: #f0f4fa; cursor: pointer; }
 canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 3px solid #687386; box-shadow: 0 12px 36px #0008; }
 .help { margin: 10px 0 0; color: #c1cad8; font-size: 13px; }
