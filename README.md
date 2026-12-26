@@ -90,9 +90,9 @@ public/
 
 Use original or appropriately licensed assets only. Do not copy sprites, maps, audio, character designs, names, logos, or other protected material from existing games.
 
-## Cloudflare Pages and account saves
+## Cloudflare Pages hosting
 
-The project is configured for Cloudflare Pages with Pages Functions and a D1 database.
+The project is configured for static hosting on Cloudflare Pages. Account authentication has been removed; save persistence will be selected and implemented separately.
 
 ### Cloudflare configuration
 
@@ -100,46 +100,3 @@ The project is configured for Cloudflare Pages with Pages Functions and a D1 dat
 - Build command: `npm run build`
 - Build output directory: `dist`
 - Wrangler configuration: `wrangler.jsonc`
-- D1 binding: `DB`
-- Database: `prison-escape-saves`
-
-Apply the schema in `migrations/0001_initial.sql` to the production D1 database before enabling account saves. The initial schema has a unique Google subject per player and one save row per player.
-
-### Required environment values
-
-Set these values in Cloudflare Pages > Settings > Variables and Secrets for both Production and Preview as appropriate:
-
-- `GOOGLE_CLIENT_ID` — Google OAuth Web application client ID, used by the server to validate ID tokens.
-- `VITE_GOOGLE_CLIENT_ID` — the same client ID, exposed to the Vite frontend at build time.
-- `SESSION_SECRET` — a long, random secret used to sign secure session cookies. Store it as a secret, not a plain text variable.
-
-The Google OAuth web client must list the deployed Pages hostname as an authorized JavaScript origin. Use the exact production URL and any preview origins you intend to test.
-
-### Google sign-in setup
-
-1. Create a Google Cloud project and configure the OAuth consent screen.
-2. Create an OAuth Client ID with application type **Web application**.
-3. Add the Cloudflare Pages production URL under **Authorized JavaScript origins**.
-4. Copy the client ID into both Cloudflare variables above.
-5. Generate a long random session secret and add it as `SESSION_SECRET`.
-6. Redeploy after setting the variables.
-
-The current sign-in UI keeps the prototype playable when Google sign-in has not yet been configured. Cloud saves remain unavailable until the Google client ID and session secret are configured.
-
-### Account API
-
-- `POST /api/auth/google` — verify a Google ID token and establish a signed, HttpOnly session.
-- `GET /api/session` — return the current account and whether it has a save.
-- `POST /api/auth/logout` — clear the session cookie.
-- `GET /api/save` — load the signed-in player's save.
-- `PUT /api/save` — replace the signed-in player's single save.
-
-The API derives the player identity from the verified session, not from a client-supplied player ID.
-
-## Troubleshooting notes — 2026-12-26
-
-- Confirmed Cloudflare Pages build and Functions bundle compile successfully at the current Pages retry deployment.
-- The Vite build emitted a non-fatal bundle-size warning because Phaser produces a large JavaScript bundle.
-- Cloudflare's retry logs showed "Build environment variables: (none found)" even though Pages Function runtime variables were configured. Build-time Vite variables and Function runtime variables are distinct; the Client ID must be configured in the Pages build environment too, or injected by a secure build configuration.
-- Google sign-in cannot be considered tested until a real browser completes Google Identity Services login and the session endpoint responds with an authenticated account.
-- Save API must be integrated with character creation and gameplay before cloud saves are actually used by the game.
