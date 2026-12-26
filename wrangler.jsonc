@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "prison-escape",
+  "compatibility_date": "2026-12-26",
+  "pages_build_output_dir": "./dist",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "prison-escape-saves",
+      "database_id": "7bf3cc7e-9b3d-414e-b896-cfa64e449ae7"
+    }
+  ]
+}
