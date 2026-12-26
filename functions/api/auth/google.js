@@ -32,7 +32,9 @@ export async function onRequestPost({ request, env }) {
   const audienceValid = google.aud === env.GOOGLE_CLIENT_ID;
   const notExpired = Number(google.exp) > Math.floor(Date.now() / 1000);
   const verifiedEmail = google.email_verified === true || google.email_verified === "true";
-  if (!issuerValid || !audienceValid || !notExpired || !verifiedEmail || !google.sub || !google.email) {
+  const email = typeof google.email === "string" ? google.email.slice(0, 254) : "";
+  const googleSub = typeof google.sub === "string" ? google.sub.slice(0, 255) : "";
+  if (!issuerValid || !audienceValid || !notExpired || !verifiedEmail || !googleSub || !email) {
     return Response.json({ error: "Google credential is invalid or expired." }, { status: 401 });
   }
 
@@ -40,11 +42,11 @@ export async function onRequestPost({ request, env }) {
   await env.DB.prepare(
     "INSERT INTO players (google_sub, email, display_name) VALUES (?, ?, ?) " +
     "ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, display_name = excluded.display_name"
-  ).bind(google.sub, google.email, displayName).run();
+  ).bind(googleSub, email, displayName).run();
 
   const player = await env.DB.prepare(
     "SELECT id, email, display_name FROM players WHERE google_sub = ?"
-  ).bind(google.sub).first();
+  ).bind(googleSub).first();
 
   return Response.json(
     { authenticated: true, player: { email: player.email, displayName: player.display_name } },
