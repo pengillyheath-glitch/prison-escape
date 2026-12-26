@@ -135,3 +135,11 @@ The current sign-in UI keeps the prototype playable when Google sign-in has not 
 - `PUT /api/save` — replace the signed-in player's single save.
 
 The API derives the player identity from the verified session, not from a client-supplied player ID.
+
+## Troubleshooting notes — 2026-12-26
+
+- Confirmed Cloudflare Pages build and Functions bundle compile successfully at the current Pages retry deployment.
+- The Vite build emitted a non-fatal bundle-size warning because Phaser produces a large JavaScript bundle.
+- Cloudflare's retry logs showed "Build environment variables: (none found)" even though Pages Function runtime variables were configured. Build-time Vite variables and Function runtime variables are distinct; the Client ID must be configured in the Pages build environment too, or injected by a secure build configuration.
+- Google sign-in cannot be considered tested until a real browser completes Google Identity Services login and the session endpoint responds with an authenticated account.
+- Save API must be integrated with character creation and gameplay before cloud saves are actually used by the game.
