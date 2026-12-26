@@ -21,7 +21,12 @@ An original top-down pixel-art prison escape game prototype. This is a spiritual
 - [x] Follow camera
 - [x] Pixel-art rendering and browser scaling
 - [x] Separate map data, tile definitions, and scene logic
+- [x] Character profile and background-based attribute data model
+- [x] Preset-based appearance options defined
+- [x] One-character-per-save data structure defined
+- [ ] Character creation screen and appearance preview
 - [ ] Original character sprites and walk animations
+- [ ] Persistent save/load implementation
 - [ ] Interactable doors and furniture
 
 The current player and environment use placeholder geometric artwork. Replace these with original spritesheets and tilesets as the art direction is finalized.
@@ -62,12 +67,24 @@ public/
   assets/   # Original game art and audio will go here
 ```
 
+## Character creation and save design
+
+- Each save slot contains one character and that character's prison progress.
+- Appearance customization uses selectable presets for face, hairstyle, and outfit.
+- Character background automatically assigns starting attributes; players do not distribute points manually.
+- Initial backgrounds: Athlete, Mechanic, Con Artist, and Everyman.
+- Attributes: strength, intelligence, speed, charisma, and stealth (currently represented on a 1–10 scale).
+- Character data and save data are separated from the Phaser scene so the creator, gameplay, and future map editor can share the same models.
+- The current preset identifiers are data placeholders; original sprite assets and the visual creator are later implementation tasks.
+
 ## Next milestones
 
-1. Create original pixel-art player sprites and idle/walk animation states.
-2. Add interactable doors and furniture.
-3. Move the player and world to a reusable map/collision model.
-4. Build the integrated editor on top of the same map format used by gameplay.
+1. Add original pixel-art player sprites and idle/walk animation states, using the appearance preset identifiers.
+2. Build a character creation screen with name, background, face, hairstyle, and outfit selection.
+3. Add persistent save/load for one character per save slot.
+4. Add interactable doors and furniture.
+5. Move the player and world to a reusable map/collision model.
+6. Build the integrated editor on top of the same map format used by gameplay.
 
 ## Asset and IP policy
 
