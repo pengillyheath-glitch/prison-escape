@@ -31,7 +31,7 @@ export async function onRequestPut({ request, env }) {
     return Response.json({ error: "Save data must be valid JSON." }, { status: 400 });
   }
 
-  if (!save || typeof save !== "object" || !save.character || typeof save.character !== "object") {
+  if (!save || typeof save !== "object" || Array.isArray(save) || !save.character || typeof save.character !== "object" || Array.isArray(save.character)) {
     return Response.json({ error: "Save data must contain one character." }, { status: 400 });
   }
 
@@ -40,10 +40,15 @@ export async function onRequestPut({ request, env }) {
     typeof character.firstName !== "string" ||
     typeof character.lastName !== "string" ||
     typeof character.background !== "string" ||
-    !character.appearance ||
-    !character.attributes
+    !["athlete", "mechanic", "con-artist", "everyman"].includes(character.background) ||
+    !character.appearance || typeof character.appearance !== "object" || Array.isArray(character.appearance) ||
+    !character.attributes || typeof character.attributes !== "object" || Array.isArray(character.attributes)
   ) {
     return Response.json({ error: "Character data is incomplete." }, { status: 400 });
+  }
+
+  if (character.firstName.length > 40 || character.lastName.length > 40) {
+    return Response.json({ error: "Character name is too long." }, { status: 400 });
   }
 
   const serialized = JSON.stringify(save);
